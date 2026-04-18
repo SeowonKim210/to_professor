@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To 교수님께 ❤️</title>
+<!-- Google Analytics GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10W3168KTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-10W3168KTQ');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6ee;
+    --paper: #fffdf8;
+    --ink: #1a1208;
+    --red: #c0392b;
+    --red-soft: #e74c3c;
+    --red-pale: #fde8e6;
+    --line: #e8ddd0;
+    --stamp: #8b2c2c;
+    --shadow: rgba(80,40,20,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* background texture */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, #e8ddd044 28px),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c09070' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.8;
+  }
+
+  .header h1 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -1px;
+  }
+
+  .header h1 span {
+    color: var(--red);
+  }
+
+  .header-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #8a7060;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    background: #ede6dc;
+    border-radius: 10px;
+    padding: 4px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8a7060;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 2px 8px var(--shadow);
+    font-weight: 700;
+  }
+
+  /* COMPOSE PANEL */
+  .panel {
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+  .panel.active { display: block; }
+
+  /* LETTER PAPER */
+  .letter-paper {
+    background: var(--paper);
+    border-radius: 4px 4px 2px 2px;
+    box-shadow:
+      0 2px 0 #d4c9b8,
+      0 6px 24px var(--shadow),
+      0 1px 0 #e0d8cc;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* red margin line */
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    left: 64px;
+    top: 0; bottom: 0;
+    width: 1.5px;
+    background: rgba(192,57,43,0.18);
+    z-index: 1;
+  }
+
+  .letter-header-bar {
+    background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+    padding: 18px 28px 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .letter-dots {
+    display: flex; gap: 6px;
+  }
+
+  .letter-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    display: block;
+  }
+
+  .letter-title {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .letter-stamp {
+    margin-left: auto;
+    font-size: 18px;
+  }
+
+  .letter-body {
+    padding: 28px 28px 28px 80px;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1.5px;
+    min-width: 40px;
+    text-transform: uppercase;
+  }
+
+  .field-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    font-weight: 400;
+    width: 100%;
+  }
+
+  .field-input::placeholder { color: #c4b8a8; }
+
+  .field-input:focus ~ .field-focus-bar { transform: scaleX(1); }
+
+  .letter-greeting {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 15px;
+    color: #6a5a4a;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .letter-textarea {
+    width: 100%;
+    min-height: 220px;
+    border: none;
+    background: transparent;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 28px;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    font-weight: 300;
+    /* lined paper alignment */
+    background-image: repeating-linear-gradient(transparent, transparent 27px, var(--line) 28px);
+    background-attachment: local;
+  }
+
+  .letter-textarea::placeholder { color: #c4b8a8; }
+
+  .letter-footer-bar {
+    padding: 16px 28px 16px 80px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .char-count {
+    font-size: 11px;
+    color: #b0a090;
+  }
+
+  .send-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #c0392b, #922b21);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 12px rgba(192,57,43,0.35);
+  }
+
+  .send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(192,57,43,0.45);
+  }
+
+  .send-btn:active { transform: translateY(0); }
+
+  .send-btn svg { transition: transform 0.3s ease; }
+  .send-btn:hover svg { transform: translateX(3px) rotate(-5deg); }
+
+  /* SENDING OVERLAY */
+  .sending-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(253,246,238,0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(6px);
+  }
+
+  .sending-overlay.active { display: flex; }
+
+  .envelope-anim {
+    font-size: 72px;
+    animation: flyUp 1.8s ease forwards;
+  }
+
+  .sending-text {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 24px;
+    color: var(--ink);
+    animation: fadeIn 0.5s 0.3s ease both;
+  }
+
+  .sending-sub {
+    font-size: 13px;
+    color: #8a7060;
+    animation: fadeIn 0.5s 0.6s ease both;
+  }
+
+  @keyframes flyUp {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    40% { transform: translateY(-30px) rotate(-8deg) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-200px) rotate(15deg) scale(0.6); opacity: 0; }
+  }
+
+  /* SUCCESS BADGE */
+  .success-badge {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    animation: bounceIn 0.5s ease both;
+  }
+
+  .success-badge.active { display: block; }
+
+  .success-icon { font-size: 52px; margin-bottom: 12px; }
+
+  .success-msg {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .success-sub {
+    font-size: 13px;
+    color: #8a7060;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  .new-btn {
+    padding: 10px 24px;
+    border: 2px solid var(--red);
+    background: transparent;
+    color: var(--red);
+    border-radius: 6px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .new-btn:hover { background: var(--red); color: white; }
+
+  /* INBOX PANEL */
+  .inbox-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #b0a090;
+  }
+
+  .inbox-empty .empty-icon { font-size: 48px; margin-bottom: 14px; opacity: 0.5; }
+  .inbox-empty p { font-size: 14px; }
+
+  .mail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mail-card {
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 2px 12px var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .mail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow);
+    border-left-color: var(--red);
+  }
+
+  .mail-card-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(135deg, #fff9f5, var(--paper));
+  }
+
+  .mail-avatar {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--red), #922b21);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .mail-meta { flex: 1; min-width: 0; }
+
+  .mail-prof {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mail-subject {
+    font-size: 11px;
+    color: #8a7060;
+    margin-top: 2px;
+  }
+
+  .mail-date {
+    font-size: 10px;
+    color: #b0a090;
+    flex-shrink: 0;
+  }
+
+  .mail-preview {
+    padding: 12px 20px 12px 72px;
+    font-size: 13px;
+    color: #6a5a4a;
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 300;
+  }
+
+  /* MAIL MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,15,5,0.5);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--paper);
+    border-radius: 8px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(30,15,5,0.3);
+    animation: slideUp 0.3s ease both;
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, #c0392b, #922b21);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header-info h3 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 18px;
+    color: white;
+  }
+
+  .modal-header-info span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.35); }
+
+  .modal-body {
+    padding: 24px;
+  }
+
+  .modal-field {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .modal-field-label {
+    font-weight: 700;
+    color: var(--red);
+    min-width: 52px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-top: 1px;
+  }
+
+  .modal-field-value { color: var(--ink); }
+
+  .modal-divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 16px 0;
+  }
+
+  .modal-content {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--ink);
+    font-weight: 300;
+    white-space: pre-wrap;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  .modal-delete-btn {
+    margin-top: 20px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #b0a090;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .modal-delete-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    70% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STRESS LEVEL PICKER */
+  .stress-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .stress-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .stress-emoji {
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 6px;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  .stress-emoji:hover { transform: scale(1.25); }
+  .stress-emoji.selected {
+    border-color: var(--red);
+    background: var(--red-pale);
+    transform: scale(1.2);
+  }
+
+  .inbox-count {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 480px) {
+    .letter-body { padding: 20px 16px 20px 20px; }
+    .letter-paper::before { display: none; }
+    .letter-footer-bar { padding: 14px 16px; }
+    .mail-preview { padding-left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="header-label">✉️ Student Mail Service</div>
+    <h1>To 교수님께 <span>❤️</span></h1>
+    <p class="header-sub">
+      시험 기간, 하고 싶은 말이 쌓여있나요?<br>
+      마음껏 써보세요. 여기서만큼은 괜찮아요.
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('compose')">✏️ 편지 쓰기</button>
+    <button class="tab-btn" onclick="switchTab('inbox')">📬 보낸 편지함 <span class="inbox-count" id="inbox-count" style="display:none">0</span></button>
+  </div>
+
+  <!-- COMPOSE PANEL -->
+  <div class="panel active" id="panel-compose">
+    <div id="compose-form">
+      <div class="letter-paper">
+        <div class="letter-header-bar">
+          <div class="letter-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="letter-title">새 편지 작성 — 수신: 교수님</div>
+          <div class="letter-stamp">📮</div>
+        </div>
+
+        <div class="letter-body">
+          <div class="field-row">
+            <span class="field-label">TO</span>
+            <input class="field-input" id="prof-name" type="text" placeholder="교수님 성함 (예: 김수학 교수님)">
+          </div>
+          <div class="field-row">
+            <span class="field-label">과목</span>
+            <input class="field-input" id="subject" type="text" placeholder="수업 과목명 (예: 미적분학2)">
+          </div>
+
+          <div class="stress-picker">
+            <span class="stress-label">지금 내 상태</span>
+            <button class="stress-emoji" data-val="😊" onclick="selectStress(this)">😊</button>
+            <button class="stress-emoji" data-val="😤" onclick="selectStress(this)">😤</button>
+            <button class="stress-emoji" data-val="😭" onclick="selectStress(this)">😭</button>
+            <button class="stress-emoji" data-val="🤬" onclick="selectStress(this)">🤬</button>
+            <button class="stress-emoji" data-val="🫠" onclick="selectStress(this)">🫠</button>
+            <button class="stress-emoji" data-val="💀" onclick="selectStress(this)">💀</button>
+          </div>
+
+          <div class="letter-greeting">교수님께,</div>
+
+          <textarea
+            class="letter-textarea"
+            id="mail-body"
+            placeholder="하고 싶은 말을 마음껏 써보세요. 여기서는 다 괜찮아요 💌"
+            oninput="updateCount()"
+          ></textarea>
+        </div>
+
+        <div class="letter-footer-bar">
+          <span class="char-count" id="char-count">0자</span>
+          <button class="send-btn" onclick="sendMail()">
+            전송하기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-badge" id="success-badge">
+      <div class="success-icon">📨</div>
+      <div class="success-msg">편지가 전송됐어요!</div>
+      <p class="success-sub">교수님이 읽어보실 거예요.<br>조금은 후련하지 않나요? 😌</p>
+      <button class="new-btn" onclick="newMail()">새 편지 쓰기</button>
+    </div>
+  </div>
+
+  <!-- INBOX PANEL -->
+  <div class="panel" id="panel-inbox">
+    <div class="inbox-empty" id="inbox-empty">
+      <div class="empty-icon">📭</div>
+      <p>아직 보낸 편지가 없어요.<br>교수님께 하고 싶은 말을 써보세요!</p>
+    </div>
+    <div class="mail-list" id="mail-list"></div>
+  </div>
+</div>
+
+<!-- SENDING OVERLAY -->
+<div class="sending-overlay" id="sending-overlay">
+  <div class="envelope-anim">✉️</div>
+  <div class="sending-text">전송 중...</div>
+  <div class="sending-sub">교수님 메일함으로 날아가고 있어요 ✈️</div>
+</div>
+
+<!-- MAIL MODAL -->
+<div class="modal-overlay" id="mail-modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <h3 id="modal-prof">교수님께</h3>
+        <span id="modal-date"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <span class="modal-field-label">과목</span>
+        <span class="modal-field-value" id="modal-subject">—</span>
+      </div>
+      <div class="modal-field">
+        <span class="modal-field-label">기분</span>
+        <span class="modal-field-value" id="modal-mood">—</span>
+      </div>
+      <hr class="modal-divider">
+      <div class="modal-content" id="modal-content"></div>
+      <button class="modal-delete-btn" id="modal-delete-btn">🗑 이 편지 삭제하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let mails = JSON.parse(localStorage.getItem('prof-mails') || '[]');
+  let selectedStress = '';
+  let currentModalId = null;
+
+  function saveMails() {
+    localStorage.setItem('prof-mails', JSON.stringify(mails));
+    updateInboxCount();
+  }
+
+  function updateInboxCount() {
+    const badge = document.getElementById('inbox-count');
+    if (mails.length > 0) {
+      badge.textContent = mails.length;
+      badge.style.display = 'inline';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function switchTab(tab) {
+    gtag('event', 'tab_click', { event_category: '네비게이션', tab_name: tab });
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && tab === 'compose') || (i === 1 && tab === 'inbox'));
+    });
+    document.getElementById('panel-compose').classList.toggle('active', tab === 'compose');
+    document.getElementById('panel-inbox').classList.toggle('active', tab === 'inbox');
+    if (tab === 'inbox') renderInbox();
+  }
+
+  function selectStress(btn) {
+    document.querySelectorAll('.stress-emoji').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedStress = btn.dataset.val;
+    gtag('event', 'stress_selected', { event_category: '감정선택', emoji: btn.dataset.val });
+  }
+
+  function updateCount() {
+    const len = document.getElementById('mail-body').value.length;
+    document.getElementById('char-count').textContent = len + '자';
+  }
+
+  function sendMail() {
+    const prof = document.getElementById('prof-name').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const body = document.getElementById('mail-body').value.trim();
+
+    if (!prof) { alert('교수님 성함을 입력해주세요!'); return; }
+    if (!body) { alert('하고 싶은 말을 써주세요!'); return; }
+
+    gtag('event', 'send_mail', {
+      event_category: '편지쓰기',
+      professor_name: prof,
+      subject_name: subject || '(미입력)',
+      mood: selectedStress || '(미선택)',
+      body_length: body.length
+    });
+
+    // Show sending overlay
+    const overlay = document.getElementById('sending-overlay');
+    overlay.classList.add('active');
+
+    setTimeout(() => {
+      overlay.classList.remove('active');
+
+      // Save
+      const mail = {
+        id: Date.now(),
+        prof: prof,
+        subject: subject || '(과목 미입력)',
+        mood: selectedStress || '🙂',
+        body: body,
+        date: new Date().toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      };
+      mails.unshift(mail);
+      saveMails();
+
+      // Show success
+      document.getElementById('compose-form').style.display = 'none';
+      document.getElementById('success-badge').classList.add('active');
+    }, 2200);
+  }
+
+  function newMail() {
+    document.getElementById('prof-name').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('mail-body').value = '';
+    document.getElementById('char-count').textContent = '0자';
+    selectedStress = '';
+    document.querySelectorAll('.stress-emoji').forEach(b => b.classList.remove('selected'));
+    document.getElementById('compose-form').style.display = 'block';
+    document.getElementById('success-badge').classList.remove('active');
+  }
+
+  function renderInbox() {
+    const list = document.getElementById('mail-list');
+    const empty = document.getElementById('inbox-empty');
+
+    if (mails.length === 0) {
+      empty.style.display = 'block';
+      list.innerHTML = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+    list.innerHTML = mails.map((m, i) => `
+      <div class="mail-card" onclick="openMail(${m.id})" style="animation-delay:${i*0.06}s">
+        <div class="mail-card-header">
+          <div class="mail-avatar">📝</div>
+          <div class="mail-meta">
+            <div class="mail-prof">${escHtml(m.prof)} ${m.mood}</div>
+            <div class="mail-subject">${escHtml(m.subject)}</div>
+          </div>
+          <div class="mail-date">${m.date}</div>
+        </div>
+        <div class="mail-preview">${escHtml(m.body)}</div>
+      </div>
+    `).join('');
+  }
+
+  function openMail(id) {
+    const mail = mails.find(m => m.id === id);
+    if (!mail) return;
+    gtag('event', 'mail_opened', { event_category: '보낸편지함', professor_name: mail.prof });
+    currentModalId = id;
+    document.getElementById('modal-prof').textContent = mail.prof + ' 교수님께';
+    document.getElementById('modal-date').textContent = mail.date;
+    document.getElementById('modal-subject').textContent = mail.subject;
+    document.getElementById('modal-mood').textContent = mail.mood;
+    document.getElementById('modal-content').textContent = mail.body;
+    document.getElementById('modal-delete-btn').onclick = () => deleteMail(id);
+    document.getElementById('mail-modal').classList.add('active');
+  }
+
+  function deleteMail(id) {
+    if (!confirm('이 편지를 삭제할까요?')) return;
+    gtag('event', 'mail_deleted', { event_category: '보낸편지함' });
+    mails = mails.filter(m => m.id !== id);
+    saveMails();
+    closeModal();
+    renderInbox();
+  }
+
+  function closeModal() {
+    document.getElementById('mail-modal').classList.remove('active');
+    currentModalId = null;
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('mail-modal')) closeModal();
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  updateInboxCount();
+</script>
+</body>
+</html>
